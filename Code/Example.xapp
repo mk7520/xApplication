@@ -1,0 +1,411 @@
+/* البدية ل لغة xapp */
+xapp > start {
+
+}
+
+/* معلومات عن التطبيق /
+app > about(
+name: my app;  / اسم التطبيق /
+class: example;    / في المتجر بسم المعرف لناشر /
+id: example;      / معرف خاص بتطبيق هو الذي لا يشبه أحد /
+source: example;   / حسب مصدر التثبيت أي من أي متجر /
+install.date: 0000/00/00;  / تاريخ التثبيت التطبيق /
+install.time: 00:00:00;    / وقت التثبيت التطبيق /-+
+version: 1.0;   / تحديث التطبيق /
+version.date: 0000/00/00;   / تاريخ متى تحديث التطبيق /
+version.time: 00:00:00;    / وقت متى تحديث التطبيق /
+icon.path: ./icon/app.png;   / مسار شعار التطبيق */
+)
+
+/* معلومات عن الناشر /
+publish > about(
+name: example;   / الأسم الناشر /
+Bio: example;   / صندوق الوصف عن الناشر /
+phone: +1 -234-567-8901;   / رقم هاتف الناشر /
+mail: example@mail.com;   / بريد الكتروني الناشر /
+website: https://www.example.com/;   / موقع ويب الناشر */
+)
+
+/* معلومات عن المطور /
+dev > about(
+name: Dev example;   / الأسم المطور /
+Bio: Dev example;   / صندوق الوصف عن المطور /
+phone: +1 -234-567-8902;   / رقم هاتف المطور /
+mail: dev.example@mail.com;   / بريد الكتروني المطور /
+website: https://dev.example.com/;   / موقع ويب المطور */
+)
+
+/* لربط مع تطبيقات خارجية لأدارة التطبيق /
+kiwi > manager > softwear="kimsoft"(
+link: https://soft.m.kiwi.com/example/#A1E6/;   / من خلالها وضع رابط المستخدم في kimsoft لتحكم في التطبيق /
+key: ABCD-1234-EFG5-678H;    / مثال لوحة لتأكيد أن هذا الحساب المستخدم الذي له التطبيق */
+)
+
+/* type نوع /
+app > type="devices"(all.devices)  / نوع التطبيق على جميع الأجهزه /
+app > type="languages"(all.languages)   / نوع التطبيق على جميع اللغات /
+app > type="state"(all.state)     / نوع التطبيق على جميع الدول /
+app > type="application"(example)   / نوع التطبيق اي تطبيق ما يقدم /
+/ يوجد عدة انواع ما يقدم التطبيق: camera, note, photos, video, phone, messages, mail, contacts, settings, social, education */
+
+/* بداية تصميم التطبيق /
+app > design > page1="example"{
+/ هنا يتم كتابة جميع الذي ان يظهر كتصميم لتطبيق */
+}
+
+/* أضف نص بجميع تفاصيله /
+/ خاصية اضفة نص مع تحديد القيم = "القيم اي نص تريد ادخله" انت /
+text="example"(
+color: red;   / أي لون تريد أضافته /
+background: ;  / الخلفيه /
+background-color: black;   / لأضافة لون لخلفية النص /
+background-img: ./image/background.png;  / لأضافة صوره لخلفية النص /
+background
+size: 100;   / حجم النص /
+font: ;   / خط النص /
+place: center, top, down, left, right, center.top, center.down, left.top, left.down, right.top, right.down;   / مكان النص : منتصف, اعلى, اسفل, يسار, يمين, متصف اعلى, متصف اسفل, يسار اعلى, يسار اسفل, يمين اعلى, يمين اسفل */
+)
+
+/* رابط تشعيبي 'Link' /
+/ رابط تين القيمة ="رابط الموقع" /
+url="https://www.kiwi.com/"(
+/ نفس خصائص النص ولكن عليها اضافات /
+open.tab: new, now;   / تيويب: جديد, نفسها; عن الضغط على رابط  /
+open.time: 1s;   /  فتح بعد وقت معين حسب التحديد /
+close.time: 1m;   / أغلق بعد وقت معين حسب التحديد */
+
+)
+
+/* الصور ويدعم أكثر من نوع من الصور منها : jpg, jpeg, png, svc*/
+/* عند تريد أضافة صوره /
+img="./img/photos.png"(
+place: ;   / مكان الصوره /
+open: save in storage, save in download, in browser;  / فتح : حفظ في التخزين, حفظ في التنزيلات, في المتصفح /
+tools: play, stop, next, black, Sound(+, -), save(download);   / أدوات الصور /
+)
+/ فيديو ويدعم أكثر من نوع من الفيديو منها : mp4, mov, /
+/  عند تريد فيديو /
+video="./video/welcome.mp4"(
+place: ;    / مكان فيديو /
+open: save in storage, save in download, in browser;   / فتح : حفظ في التخزين, حفظ في التنزيلات, في المتصفح /
+tools: play, stop, next, black, Sound(+, -); / أدوات الفيديو /
+)
+/ الموسيقى يدعم أكثر من نوع من الموسيقى منها : حسب الرابط https://doc.xapp.ki/music/add/ /
+/ عند تريد موسيقى /
+music="./music/welcome.mp3"(
+place: ;   / مكان الموسيقى /
+open: save in storage, save in download, in browser;   / فتح حفظ في التخزين, حفظ في التنزيلات, فتح في المتصفح */
+tools: play, stop, next, black, Sound(+, -), save(download);
+)
+
+/* youtube عن اضفة تطبيق /
+/ YouTube App /
+youtube.app="https://www.youtube.com/"(
+width: ;   / عرض /
+height: ;   / الطول /
+place: ;   / مكان */
+)
+
+/* youtube عن اضافة فيديو او ما بداخله /
+/ YouTube Video /
+youtube.video="https://youtube.be/Z45fgje"(
+width: 50%;   / عرض /
+place: ;   / مكان  /
+tools: youtube.video;   / أدوات الفديو اليوتيوب */
+
+)
+
+/* youtube عند اضافة حساب /
+/ YouTube Account /
+youtube.account="https://youtube.com/@example" > icon-youtube(logo.app)(
+width: ;   / العرض /
+place: ;   / الطول */
+
+)
+
+/* socia تعمل على تطبيقات التواصل الاجتماعي عليك تحديد نوع التطبيق في عبارة:
+social.x.app /
+social.x.app="https://x.com/"(
+width: all.browser;   / تعمل على عرض مع الخاصية كل المتصفح /
+height: all.browser;   / تعمل على طول مع الخاصية كل المتصفح /
+place: ;  / مكان */
+)
+
+/* input تعمل على عملية الادخال وعليك تحديد القيمة /
+/ القيم هي كتالي: (نص text)  (رقم number)  (هاتف tel)  (بريد mail)  (بحث search)  (لون color)  /
+/ text /
+input="text"(
+width: ; / العرض /
+height: ;  / الطول /
+place: ;  / مكان /
+viwe: ;  / عرض اي نص تريده /
+color: ;   / لون /
+background: ;   / الخلفيه /
+background-img: ;    / صوره الخلفيه /
+background-color: ;   / لون خلفية /
+)
+/ mail /
+input="mail"(
+send:example@mail.com;   / ارسال الى ايميل معين /
+width: ;   / العرض /
+height: ;   / الطول /
+viwe: ;    / عرض النص الذي تريد /
+color: ;    / لون /
+background: ;   / الخلفية /
+background-color: ;   / لون الخلفية /
+background-img: ;    / صورة خلفية /
+open: app.system.mail, gmail, icloudMail, outlook, hotmail, yehool;    / فتح : تطبيق نظام بريد , جيميل , ايكلاود, اويتلوك, هوتايميل, ياهوا */
+
+)
+
+/* number /
+input="number"(
+width: ;   / العرض /
+height: ;    / الطول /
+viwe: ;     / عرض النص الذي تريده /
+color: ;   / لون /
+background: ;   / الخلفيه /
+background-color: ;   / لون الخلفيه /
+background-img: ;    / صورة الخلفية */
+)
+
+/* Tel /
+input="tel"(
+width: ;   / العرض /
+height: ;  / الطول /
+viwe: ;   / عرض النص الذي تريده /
+color: ;   / لون /
+background: ;   / الخلفية /
+background-color: ;   / لون الخلفية /
+background-img: ;   / صورة الخلفية */
+)
+
+/* search /
+iput="search"(
+width: ;   / العرض /
+height: ;  / الطول /
+viwe: ;  / عرض النص الذي تريده /
+color: ;   / لون /
+background: ;   / الخلفية /
+background-color: ;   / لون الخلفية /
+background-img: ;    / صورة الخلفية */
+tools: (during.search)search.enter, delete)
+
+/* color /
+input="color"(
+width: ;   / العرض /
+height: ;   / طول /
+viwe: ;    / عرض النص الذي تريده /
+color: ;   / لون /
+background: ;  / الخلفية /
+background-color: ;    / لون الخلفية /
+background-img: ;   / صورة الخلفية /
+tools: all.color, color.pikcer;    / ادوات : جميع اللوان, الوان ب احمرر ازرق اخضر */
+
+/* button  عند تريد ان تضيف زر /
+/ button  يوجد له عدة انواع : (اشتراك  sumbit)  (اعادة الضبط  reseat) /
+/ sumbit /
+button="sumbit"(
+width: ;  / العرض /
+height: ;  / الطول /
+viwe: ;  / عرض النص الذي تريده /
+color: ;  / اللوان /
+background: ;  / الخلفية /
+background-color: ;  / لون الخلفية /
+background-img: ;   / صورة الخلفية /
+place: ;  / مكان /
+link: ;    / رابط: تحديد عن الضغط على زر يوجهك الى حسب التحديد */
+)
+
+/* reseat /
+button="reseat"(
+width: ;  / العرض /
+height: ;   / الطول /
+viwe: ;   / عرض النص الذي تريده /
+color: ;   / لون /
+background: ;   / الخلفية /
+background-color: ;   / لون الخلفية /
+background-img: ;   / صورة الخلفية /
+place: ;   / مكان /
+link: ;   / رابط : اعادة ضبط الى ما كان عليه */
+)
+
+/* files عند تريد ان تضيف ملف يمكنك تحديد ما نوعية الملف:  doc, xsl, ppt, pdf, archive(zip, 7z, tar, tar.gz, tar.xz, ...)  /
+/ files /
+files="doc"(
+name: ;   / الاسم7 /
+icon: ;  / ايقونة /
+width: ;   / عرض /
+height: ;   / طول /
+tools: download, open(in browser or app );    / ادوات: تنزيل, فتح */
+)
+
+/* files Archive يمكن اضافة أرشيف /
+/ fila Archive upload تحميل ملف ارشيف /
+files="archive'zip'" > upload(
+path: ;   / المسار /
+place: ;  / مكان /
+icon: ;   / ايقونة /
+width: ;  / العرض /
+height: ;  / الطول /
+tools: ;   / أدوات */
+)
+
+/* files Archive Add اضافة ملف أرشيف /
+files="archive'zip'" > add(
+name: ;   / الاسم /
+path: ;   / المسار /
+type: ;   / النوع /
+size: ;   / الحجم /
+password: ;  / كلمة السر */
+in.archive: /user/example/Picture/img.png, /user/example/about/text.txt, /user/example/moviee/video.mp4, /user/example/Documnet/PDF/book.pdf;
+tools: save in Archive(path: /user/example/Archive/)
+
+)
+
+/* tables جدول  /
+/ column1.row1  اي العمود ١ الصف ١ يمكن تغسر الرقام فقط  /
+tables="1"(
+column1.row1(
+text: ;   / النص /
+color: ;   / لون /
+background: ;   / الخلفية /
+ailng: ;    / محاذات /
+font: ;   / الخط */
+
+)  
+    )
+
+/* link /
+/ link يعمل على رابط ملفات آخره  */
+link="Css"(
+path: ./style/style.css;
+)
+
+/* link to servers /
+/ link to servers رابط في سيفير خارجي والعمل عليه  */
+link="server"(
+goTo: all.services;
+work: all.working;
+)
+
+/* link in XServices /
+/ XServices : هي لغة برمجه تعمل على انشاء خدمات حسب رغبتك وبدون أي تكلفه ولكن بلغة برمجه  /
+/ link in XServices يعمل على ربط مع خدمات لغة برمجه */
+link="xservices"(
+ip: 156.123.159.478;
+website: http://www.example.com/;
+user: example;
+mail: exammple@mail.com;
+pass: examplePassword123;
+goTo: all.services;
+)
+
+/* viwe /
+/ viwe يتم عرض على حسب عرض الجهاز  */
+viwe="allDevices"(
+phone: all;
+pad: all;
+laptop: all;
+computer: all;
+watch: all;
+)
+
+/*  /
+/  */
+
+/* Box صندوق يمكن ادراج أي شيء تريده منها: (text نص)  (image صور)  (video فيديو)  ()/
+/ Box Text  مربع النص  /
+box="text"(
+text: ;    / النص /
+place: ;   / مكان /
+width: ;   / العرض /
+height: ;   / طول /
+color: ;   / لون /
+background: ;          / الخلفية /
+background-img: ;      / صورة الخلفية /
+background-color: ;    / لون الخلفية */
+)
+
+/* box image /
+box="img"(
+path: ;  / مسار /
+place: ;  / مكان /
+width: ;  / العرض /
+height: ;   / الطول */
+)
+
+/* box video /
+box="video"(
+path: ;  / مسار /
+place: ;  / مكان /
+width: ;  / العرض /
+height: ; / الطول */
+)
+
+/* ifrom /
+/ ifrom هي خاصي تعمل على اضافة اي شيء تريد لكن خصائص جاهز ولا تقدر أن تغيرها يوجد لها عدة منها : img video pdf doc tables viwe files archive (تستخدم خاصية path) link (url)  */
+ifrom="img"(
+path: /user/example/Picture/photos.png;
+place: 0.0.0.0;
+)
+ifrom="link"(
+url: https://www.xapp.ki;
+place: 0.0.0.0;
+)
+
+/* code /
+/ code خاصيه تعمل على اذا تريد كتابة أكواد برمجه مع تحديد لغة برمجه html css js sql python php   */
+code="html"(
+c(داخل هذه الخاصية تعمل على جميع كتابة أكواد اﻷكواد اللغة التي وضعتها )
+place: 0.0.0.0;
+)
+
+/* في نهاية الملف لغة برمجة xapp عليك اضاة هذه الخاصية */
+live.proviwe="viwe"(
+ip: 192.0.0.0;
+link.url: http://192.0.0.0, http://app.liveviwe.ki/example.myapp;
+post.store: kiwi app store proviwe;
+)
+
+/* أكواد اللازمه لغة برمجة xapp */
+
+> /* التالي أو التنقل بين القسام */
+
+
+
+{}        /* نطاقات التصميم /
+()        / تجميع بين البيانات /
+=         / تعين القيمة /
+:         / بدء كتابة السطر وبتحديد بدء الدلالة /
+;         / نهاية كل سطر وبتحديد نهاية الدلالة /
+""        / تحديد القيمة /
+''        / يمكن في بعد تحديد قيمه قيمه آخره تابع لالقيمة المسباقه /
+!         /  /
+@         /  */
+
+/*  */
+
+$         /*  /
+%         /  /
+^         /  /
+&         /  */
+
+/*  */
+
+
+/*  */
+
+
+_         /*  */
+
+/*  */
+
+
+/         /*  /
+[]        /  /
+?         /  /
+.         / اذا كان جمله تربطها في نفس الشيء مثال: (فتح تيويب  open.tab) /
+,         / المزيد وفصل بي شيء وشيء آخر /
+~         /  /
+/  /        / تدل على ان اذا تريد شرح شيء ما */
